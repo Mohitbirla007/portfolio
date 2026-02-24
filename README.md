@@ -62,7 +62,7 @@ I take ownership from development to deployment and focus on clean, maintainable
 - Focused on scalable architecture for AI-based products
 
 ---
-
+<!-- 
 # 📊 GitHub Stats
 
 <p align="center">
@@ -78,7 +78,7 @@ I take ownership from development to deployment and focus on clean, maintainable
   <img src="https://github-readme-activity-graph.vercel.app/graph?username=YOUR_USERNAME&theme=tokyo-night&hide_border=true" />
 </p>
 
----
+--->
 
 # 🏗 Architecture Philosophy
 
