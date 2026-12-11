@@ -25,7 +25,7 @@ export function ExperienceSection({
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-zinc-200">
           <div>
-            <p className="font-mono text-xs font-medium text-zinc-500 tabular-nums">
+            <p className="font-mono text-xs font-bold text-zinc-500 tabular-nums">
               03. Experience & Education
             </p>
             <h2 className="mt-2 font-display text-3xl md:text-4xl font-bold tracking-tight text-[#09090B]">
@@ -115,7 +115,7 @@ export function ExperienceSection({
         {/* Academic Background */}
         {education.length > 0 && (
           <div className="mt-16">
-            <p className="font-mono text-xs font-medium text-zinc-500">
+            <p className="font-mono text-xs font-bold text-zinc-500">
               Education
             </p>
             <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">

@@ -17,7 +17,7 @@ export function AboutSection({ profile, disciplines }: AboutSectionProps) {
           {/* Left Column: Engineering Biography & Core Delivery Footprint */}
           <div className="lg:col-span-5 space-y-6">
             <div>
-              <p className="font-mono text-xs font-medium text-zinc-500 tabular-nums">
+              <p className="font-mono text-xs font-bold text-zinc-500 tabular-nums">
                 02. Engineering Practice
               </p>
               <h2 className="mt-2 font-display text-3xl md:text-4xl font-bold tracking-tight text-[#09090B]">

@@ -36,7 +36,7 @@ export function ProjectsSection({
         {/* Section Header & Interactive Filter Segmented Control */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-zinc-200">
           <div>
-            <p className="font-mono text-xs font-medium text-zinc-500 tabular-nums">
+            <p className="font-mono text-xs font-bold text-zinc-500 tabular-nums">
               01. Selected Work
             </p>
             <h2 className="mt-2 font-display text-3xl md:text-4xl font-bold tracking-tight text-[#09090B]">

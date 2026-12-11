@@ -151,7 +151,7 @@ export function ContactSection({
           {/* Left Column: Direct Details & External Profiles */}
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
-              <p className="font-mono text-xs font-medium text-zinc-500 tabular-nums">
+              <p className="font-mono text-xs font-bold text-zinc-500 tabular-nums">
                 04. Start a Conversation
               </p>
               <h2 className="mt-2 font-display text-3xl md:text-4xl font-bold tracking-tight text-[#09090B]">
@@ -252,15 +252,17 @@ export function ContactSection({
                 <span>LinkedIn</span>
                 <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
-              <a
-                href={profile.xUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 hover:text-[#2563EB] transition-colors whitespace-nowrap"
-              >
-                <span>X / Twitter</span>
-                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </a>
+              {profile.xUrl ? (
+                <a
+                  href={profile.xUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-[#2563EB] transition-colors whitespace-nowrap"
+                >
+                  <span>X / Twitter</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+              ) : null}
             </div>
           </div>
 
