@@ -1,5 +1,6 @@
-import { useEffect } from 'react';
-import { Download, Printer, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Download, FileDown, X } from 'lucide-react';
+import { downloadResumePdf } from '../lib/downloadResumePdf';
 import { PortfolioData } from '../types/portfolio';
 
 interface ResumeModalProps {
@@ -9,8 +10,15 @@ interface ResumeModalProps {
 }
 
 export function ResumeModal({ open, data, onClose }: ResumeModalProps) {
+  const resumeRef = useRef<HTMLDivElement>(null);
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState('');
+
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      setSaveError('');
+      return;
+    }
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -27,6 +35,23 @@ export function ResumeModal({ open, data, onClose }: ResumeModalProps) {
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [open, onClose]);
+
+  async function handleSavePdf() {
+    const resume = resumeRef.current;
+    if (!resume || saving) return;
+
+    setSaving(true);
+    setSaveError('');
+    const filename = `${data.profile.name.replace(/\s+/g, '_')}_Resume.pdf`;
+    try {
+      await downloadResumePdf(resume, filename);
+    } catch (error) {
+      console.error(error);
+      setSaveError('Could not save the PDF. Please try again.');
+    } finally {
+      setSaving(false);
+    }
+  }
 
   if (!open) {
     return null;
@@ -61,11 +86,13 @@ export function ResumeModal({ open, data, onClose }: ResumeModalProps) {
             </a>
             <button
               type="button"
-              onClick={() => window.print()}
-              className="min-h-10 px-4 py-2 inline-flex items-center gap-2 text-xs font-semibold text-white bg-[#09090B] hover:bg-[#2563EB] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+              onClick={handleSavePdf}
+              disabled={saving}
+              aria-busy={saving}
+              className="min-h-10 px-4 py-2 inline-flex items-center gap-2 text-xs font-semibold text-white bg-[#09090B] hover:bg-[#2563EB] rounded-lg transition-colors whitespace-nowrap cursor-pointer disabled:opacity-60 disabled:cursor-wait"
             >
-              <Printer className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Print / Save PDF</span>
+              <FileDown className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{saving ? 'Saving…' : 'Save PDF'}</span>
             </button>
             <button
               type="button"
@@ -78,8 +105,14 @@ export function ResumeModal({ open, data, onClose }: ResumeModalProps) {
           </div>
         </div>
 
-        {/* Printable Editorial Resume Document */}
-        <div className="p-8 md:p-12 space-y-8 text-[#09090B]">
+        {saveError && (
+          <p role="alert" className="no-print px-6 md:px-8 py-2 text-xs font-medium text-red-600 bg-red-50">
+            {saveError}
+          </p>
+        )}
+
+        {/* Resume document captured for the PDF download */}
+        <div ref={resumeRef} className="p-8 md:p-12 space-y-8 text-[#09090B]">
           <header className="pb-6 border-b border-zinc-200 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <h2
