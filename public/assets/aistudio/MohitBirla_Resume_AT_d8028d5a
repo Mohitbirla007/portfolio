@@ -1,0 +1,77 @@
+﻿MOHIT BIRLA
+Senior React Native Developer
+
+
+mohitbirla45@gmail.com | +91-8349803698 | LinkedIn 
+Experience: 5+ Years
+________________
+
+
+PROFESSIONAL SUMMARY
+Senior React Native Developer with 5+ years of experience architecting and delivering scalable cross-platform mobile applications using React Native, React.js, TypeScript, and JavaScript. Proven expertise in performance optimization, modular state management with Redux Toolkit, native module integration, payment gateways, Firebase services, and automated CI/CD pipelines. Dedicated to writing clean, maintainable code and building intuitive, high-reliability user experiences.
+TECHNICAL SKILLS
+* Languages: JavaScript (ES6+), TypeScript, HTML5, CSS3
+* Mobile & Frameworks: React Native, Expo, React.js, Native Modules (iOS & Android), New Architecture (Hermes)
+* State Management: Redux Toolkit, Redux-Thunk, Redux-Saga, Context API
+* Networking & Backend Services: REST APIs, Axios, WebSockets, Firebase (Authentication, Cloud Firestore, Cloud Messaging, Analytics, Crashlytics)
+* Performance & Testing: FlatList Optimization, Memoization, Lazy Loading, Profiling, Jest, React Testing Library
+* Tools & CI/CD: Git, GitHub, Bitbucket, GitLab, Jira, Figma, GitHub Actions, Fastlane
+PROFESSIONAL EXPERIENCE
+Deloitte India – External | React Native Developer (via Kudzu Infotech)
+Raipur | Mar 2026 – Present
+
+
+* Engineered cross-platform mobile features for a 140+ screen React Native application using Redux Toolkit, nested stack/drawer navigation, and a modular screen architecture aligned with a companion web portal.
+* Reduced app launch time by 35% and improved rendering performance by 40% by leveraging Hermes, optimizing FlatList virtualization, and memoizing complex form trees.
+* Architected a reusable UI component library that accelerated feature delivery and reduced overall development effort by 30%.
+* Implemented multi-role authentication and role-based onboarding flows supporting Citizens, Advocates, Deed Writers, Service Providers, Employees, and Government/Entity Representatives.
+* Built an end-to-end 8-step document registration wizard (General Info, Property Identification, Party Details, Valuation, Payment, Deed Generation, eSign, and SRO Appointment) with step-level validation and resume-from-draft persistence.
+* Integrated Aadhaar OTP/eKYC and FaceRD biometric face authentication for secure citizen onboarding and verification.
+* Developed Aadhaar-based eSign and digital consent workflows for registered parties, alongside dynamic forms built with Formik and Yup.
+Suffescom Solutions | Solution Engineer
+Mohali | Aug 2025 – Nov 2025
+
+
+* Architected scalable state management across multiple feature modules using Redux Toolkit and Redux-Thunk for complex asynchronous workflows.
+* Integrated 30+ REST APIs with structured response caching, noticeably improving data responsiveness and offline resilience.
+* Collaborated directly with clients to gather requirements, deliver sprint demos, and iterate rapidly on product feedback.
+* Reduced crash rates and improved runtime stability through proactive memory/CPU profiling and targeted optimization.
+Deqode Solutions | Solution Engineer
+Indore | Jul 2023 – May 2025
+
+
+* Developed and maintained production cross-platform applications using React Native and React.js for mobile and web platforms.
+* Implemented secure payment transaction flows using the Square payment gateway and integrated cross-platform push notifications to boost user engagement.
+* Established automated CI/CD build pipelines and managed seamless over-the-air (OTA) release workflows using CodePush.
+* Authored and maintained unit and integration test suites using Jest to safeguard code quality and prevent regressions.
+* Resolved complex UI edge cases and runtime bugs through systematic profiling, improving overall crash-free user sessions.
+AveryBit Solutions Pvt. Ltd. | Senior Software Engineer
+Indore | Jul 2021 – Jul 2023
+
+
+* Delivered and maintained consumer mobile applications serving 10,000+ active users across iOS and Android.
+* Integrated Firebase Authentication, Cloud Firestore, Cloud Messaging, and database security rules to support real-time features and user security.
+* Implemented secure in-app payments and subscriptions using Stripe and Google Play Billing.
+* Managed end-to-end production releases on both the Apple App Store and Google Play Store in compliance with platform review guidelines.
+* Partnered with UI/UX designers to build responsive interfaces and conducted peer code reviews to enforce engineering best practices.
+KEY PROJECTS
+Dharohar (Chhattisgarh IGRS) | React Native & React.js Developer
+* Government property registration mobile application enabling citizens and legal professionals to complete Aadhaar eKYC/FaceRD verification, pay stamp duty, generate deeds, execute Aadhaar eSign, and schedule Sub-Registrar Office (SRO) appointments end-to-end on mobile.
+* Tech Stack: React Native, TypeScript, Redux Toolkit, Formik, Yup, Aadhaar eKYC / FaceRD / eSign SDKs, REST APIs
+SplashArc | React Native Developer
+* US-based social commerce platform allowing users to publish media posts with embedded direct-purchase product links.
+* Tech Stack: React Native, TypeScript, Redux-Thunk, REST APIs, Payment Integration
+Kwelio | React Native Developer
+* Dubai-based healthcare and supplement e-commerce app featuring daily usage logging and gamified user retention rewards.
+* Tech Stack: React Native, TypeScript, Redux Toolkit, Push Notifications, REST APIs
+Mindshine | React Native & React.js Developer
+* Mental wellness platform offering free expert-led audio sessions and paid subscription masterclass video courses across mobile and web.
+* Tech Stack: React Native, React.js, TypeScript, Media Streaming, In-App Subscriptions
+GreenLink | React Native Developer
+* Healthcare supplement ordering and delivery application featuring real-time order tracking on interactive maps.
+* Tech Stack: React Native, TypeScript, Redux-Thunk, Maps SDK, REST APIs
+EDUCATION
+Master of Science (M.Sc.) in Computer Science
+School of Computer Science and Information Technology, Indore, MP | Jun 2018 – Dec 2020
+Bachelor of Science (B.Sc.) in Computer Science
+Govt. Nirbhay Singh Patel Science College, Indore, MP | Feb 2015 – May 2018
