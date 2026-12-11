@@ -43,8 +43,8 @@ export function AboutSection({ profile, disciplines }: AboutSectionProps) {
               </div>
 
               <a
-                href="/assets/aistudio/MohitBirla_Resume_AT_d8028d5a"
-                download="Mohit_Birla_Resume.txt"
+                href="/assets/aistudio/MohitBirla_Resume_HR_61f9d108.pdf"
+                download="Mohit_Birla_Resume.pdf"
                 className="min-h-10 inline-flex items-center gap-2 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8] hover:underline transition-colors whitespace-nowrap"
               >
                 <Download className="w-4 h-4" aria-hidden="true" />

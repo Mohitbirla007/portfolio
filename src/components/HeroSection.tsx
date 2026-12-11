@@ -1,4 +1,4 @@
-import { ArrowDownRight, FileText } from 'lucide-react';
+import { ArrowDownRight, FileCheck2, FileText } from 'lucide-react';
 import { MetricItem, PortfolioData } from '../types/portfolio';
 import { MediaFrame } from './MediaFrame';
 
@@ -6,6 +6,8 @@ interface HeroSectionProps {
   profile: PortfolioData['profile'];
   metrics: MetricItem[];
   onExploreWork: () => void;
+  onOpenPdfResume: () => void;
+  onOpenAtsPdfResume: () => void;
   onOpenResume: () => void;
 }
 
@@ -23,6 +25,8 @@ export function HeroSection({
   profile,
   metrics,
   onExploreWork,
+  onOpenPdfResume,
+  onOpenAtsPdfResume,
   onOpenResume,
 }: HeroSectionProps) {
   return (
@@ -46,7 +50,7 @@ export function HeroSection({
               </p>
             </div>
 
-            <div className="mt-10 flex flex-wrap items-center gap-6">
+            <div className="mt-10 flex flex-wrap items-center gap-4 sm:gap-5">
               <button
                 type="button"
                 onClick={onExploreWork}
@@ -58,11 +62,29 @@ export function HeroSection({
 
               <button
                 type="button"
+                onClick={onOpenPdfResume}
+                className="min-h-12 px-5 py-3 inline-flex items-center gap-2 text-sm font-semibold text-[#09090B] bg-white border border-zinc-300 rounded-xl hover:border-[#2563EB] hover:text-[#2563EB] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <FileCheck2 className="w-4 h-4" aria-hidden="true" />
+                <span>Download Resume</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={onOpenAtsPdfResume}
+                className="min-h-12 px-5 py-3 inline-flex items-center gap-2 text-sm font-semibold text-[#09090B] bg-white border border-zinc-300 rounded-xl hover:border-[#2563EB] hover:text-[#2563EB] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <FileCheck2 className="w-4 h-4" aria-hidden="true" />
+                <span>ATS Compatible Resume</span>
+              </button>
+
+              <button
+                type="button"
                 onClick={onOpenResume}
                 className="min-h-12 px-2 py-3 inline-flex items-center gap-2 text-sm font-semibold text-[#09090B] hover:text-[#2563EB] border-b border-zinc-300 hover:border-[#2563EB] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <FileText className="w-4 h-4" aria-hidden="true" />
-                <span>View Resume</span>
+                <span>Other</span>
               </button>
             </div>
           </div>

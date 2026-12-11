@@ -4,7 +4,7 @@ export const DEFAULT_PORTFOLIO: PortfolioData = {
   profile: {
     name: 'Mohit Birla',
     role: 'Senior React Native Developer',
-    location: 'Raipur & Indore, India · Open to Remote',
+    location: 'Remote (Preferred) · Optional: Indore, Ahmedabad, Nagpur, Pune',
     phone: '+91-8349803698',
     kicker: 'Senior React Native & React.js Developer · 5+ Years Experience',
     headline: 'Architecting scalable React Native & React.js apps built to perform.',
@@ -262,7 +262,7 @@ export const DEFAULT_PORTFOLIO: PortfolioData = {
     {
       id: 'exp-deloitte',
       period: 'Mar 2026 – Present',
-      role: 'React Native Developer (via Kudzu Infotech)',
+      role: 'Senior React Native Developer',
       company: 'Deloitte India – External',
       location: 'Raipur',
       headlineImpact: 'Engineered cross-platform features across a 140+ screen e-governance app, cutting launch time by 35% and boosting rendering speed by 40%.',

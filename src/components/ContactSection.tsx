@@ -25,8 +25,11 @@ export function ContactSection({
   const [scope, setScope] = useState(SCOPE_OPTIONS[0]);
   const [message, setMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
-  const [sentConfirmation, setSentConfirmation] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [statusMessage, setStatusMessage] = useState('');
+  const [honeypot, setHoneypot] = useState('');
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedPhone, setCopiedPhone] = useState(false);
 
   const handleCopyEmail = async () => {
     try {
@@ -38,8 +41,20 @@ export function ContactSection({
     }
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleCopyPhone = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.phone);
+      setCopiedPhone(true);
+      window.setTimeout(() => setCopiedPhone(false), 2400);
+    } catch {
+      setCopiedPhone(false);
+    }
+  };
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (sending) return;
+
     const trimmedName = name.trim();
     const trimmedEmail = email.trim();
     const trimmedMessage = message.trim();
@@ -54,17 +69,76 @@ export function ContactSection({
       return;
     }
 
+    // Ignore bot submissions filling the hidden honeypot field
+    if (honeypot) {
+      setStatusMessage('Message sent. Thanks for reaching out.');
+      return;
+    }
+
     setErrorMessage('');
-    onSubmitInquiry({
-      name: trimmedName,
-      email: trimmedEmail,
-      scope,
-      message: trimmedMessage,
-    });
-    setName('');
-    setEmail('');
-    setMessage('');
-    setSentConfirmation(true);
+    setStatusMessage('');
+    setSending(true);
+
+    try {
+      const response = await fetch(
+        `https://formsubmit.co/ajax/${encodeURIComponent(profile.email)}`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: trimmedName,
+            email: trimmedEmail,
+            _replyto: trimmedEmail,
+            _subject: `Portfolio Inquiry: ${scope} — from ${trimmedName}`,
+            topic: scope,
+            message: trimmedMessage,
+            _template: 'table',
+          }),
+        }
+      );
+
+      const data = (await response.json().catch(() => null)) as
+        | { success?: string | boolean; message?: string }
+        | null;
+
+      if (!response.ok || (data && data.success === 'false')) {
+        const serverMsg = data?.message || 'Unable to deliver email right now.';
+        throw new Error(serverMsg);
+      }
+
+      onSubmitInquiry({
+        name: trimmedName,
+        email: trimmedEmail,
+        scope,
+        message: trimmedMessage,
+      });
+
+      const needsActivation =
+        typeof data?.message === 'string' &&
+        data.message.toLowerCase().includes('activate');
+
+      setStatusMessage(
+        needsActivation
+          ? `Activation email sent to ${profile.email}. Click "Activate Form" in your inbox once, then all future messages will arrive automatically.`
+          : `Message sent to ${profile.email}. Thanks for reaching out—I will reply shortly.`
+      );
+      setName('');
+      setEmail('');
+      setMessage('');
+    } catch (err) {
+      const reason =
+        err instanceof Error && err.message
+          ? err.message
+          : 'Could not reach the email service.';
+      setErrorMessage(
+        `${reason} You can also send it directly using your email app below.`
+      );
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -121,12 +195,31 @@ export function ContactSection({
                 {profile.phone && (
                   <div>
                     <p className="text-xs font-medium text-zinc-500">Phone</p>
-                    <a
-                      href={`tel:${profile.phone}`}
-                      className="mt-1 inline-block font-mono text-sm font-medium text-zinc-800 hover:text-[#2563EB] transition-colors tabular-nums"
-                    >
-                      {profile.phone}
-                    </a>
+                    <div className="mt-1.5 flex flex-wrap items-center gap-3">
+                      <a
+                        href={`tel:${profile.phone}`}
+                        className="font-mono text-sm font-medium text-zinc-800 hover:text-[#2563EB] transition-colors tabular-nums"
+                      >
+                        {profile.phone}
+                      </a>
+                      <button
+                        type="button"
+                        onClick={handleCopyPhone}
+                        className="min-h-10 px-3 py-1.5 inline-flex items-center gap-1.5 text-xs font-medium text-zinc-700 bg-zinc-100 hover:bg-zinc-200/80 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      >
+                        {copiedPhone ? (
+                          <>
+                            <Check className="w-3.5 h-3.5 text-[#2563EB]" aria-hidden="true" />
+                            <span>Copied to clipboard</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span>Copy phone</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
                 )}
 
@@ -178,6 +271,18 @@ export function ContactSection({
               noValidate
               className="p-6 md:p-8 rounded-2xl border border-zinc-200 bg-[#F8F9FA] space-y-6"
             >
+              {/* Hidden honeypot field to filter spam bots */}
+              <input
+                type="text"
+                name="_honey"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                aria-hidden="true"
+                className="hidden"
+              />
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
                   <label
@@ -193,7 +298,7 @@ export function ContactSection({
                     value={name}
                     onChange={(e) => {
                       setName(e.target.value);
-                      if (sentConfirmation) setSentConfirmation(false);
+                      if (statusMessage) setStatusMessage('');
                     }}
                     placeholder="Priya Sharma"
                     className="mt-2 w-full min-h-11 px-3.5 py-2.5 text-sm bg-white border border-zinc-200 rounded-xl text-[#09090B] placeholder:text-zinc-400 focus:border-[#2563EB] focus:outline-none"
@@ -214,7 +319,7 @@ export function ContactSection({
                     value={email}
                     onChange={(e) => {
                       setEmail(e.target.value);
-                      if (sentConfirmation) setSentConfirmation(false);
+                      if (statusMessage) setStatusMessage('');
                     }}
                     placeholder="priya@company.com"
                     className="mt-2 w-full min-h-11 px-3.5 py-2.5 text-sm bg-white border border-zinc-200 rounded-xl text-[#09090B] placeholder:text-zinc-400 focus:border-[#2563EB] focus:outline-none"
@@ -261,7 +366,7 @@ export function ContactSection({
                   value={message}
                   onChange={(e) => {
                     setMessage(e.target.value);
-                    if (sentConfirmation) setSentConfirmation(false);
+                    if (statusMessage) setStatusMessage('');
                   }}
                   placeholder="Tell me about the team, goals, timeline, or links you'd like to share..."
                   className="mt-2 w-full px-3.5 py-3 text-sm bg-white border border-zinc-200 rounded-xl text-[#09090B] placeholder:text-zinc-400 focus:border-[#2563EB] focus:outline-none resize-y"
@@ -269,44 +374,51 @@ export function ContactSection({
               </div>
 
               {errorMessage && (
-                <p role="alert" className="text-sm font-medium text-red-700">
-                  {errorMessage}
-                </p>
-              )}
-
-              {sentConfirmation && (
                 <div
-                  role="status"
-                  className="p-4 rounded-xl bg-white border border-zinc-200 text-sm text-zinc-800 flex items-center justify-between gap-4"
+                  role="alert"
+                  className="p-4 rounded-xl bg-red-50 border border-red-200 text-sm text-red-800 flex flex-wrap items-center justify-between gap-3"
                 >
-                  <span className="font-medium">
-                    Message saved. Thanks for reaching out—I will follow up shortly.
-                  </span>
+                  <span className="font-medium">{errorMessage}</span>
                   <a
                     href={`mailto:${profile.email}?subject=${encodeURIComponent(
                       `${scope} Inquiry`
+                    )}&body=${encodeURIComponent(
+                      `Name: ${name}\nEmail: ${email}\n\n${message}`
                     )}`}
-                    className="text-xs font-semibold text-[#2563EB] hover:underline whitespace-nowrap shrink-0"
+                    className="text-xs font-semibold text-red-900 underline whitespace-nowrap shrink-0"
                   >
                     Open in Mail
                   </a>
                 </div>
               )}
 
+              {statusMessage && (
+                <div
+                  role="status"
+                  className="p-4 rounded-xl bg-white border border-zinc-200 text-sm text-zinc-800"
+                >
+                  <span className="font-medium">{statusMessage}</span>
+                </div>
+              )}
+
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <button
                   type="submit"
-                  className="min-h-12 px-6 py-3 text-sm font-semibold text-white bg-[#2563EB] rounded-xl hover:bg-[#1D4ED8] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+                  disabled={sending}
+                  aria-busy={sending}
+                  className="min-h-12 px-6 py-3 text-sm font-semibold text-white bg-[#2563EB] rounded-xl hover:bg-[#1D4ED8] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60 disabled:cursor-wait"
                 >
-                  Send Message
+                  {sending ? 'Sending…' : 'Send Message'}
                 </button>
 
-                {submissions.length > 0 && (
-                  <p className="text-xs text-zinc-500 font-mono tabular-nums">
-                    {submissions.length}{' '}
-                    {submissions.length === 1 ? 'note' : 'notes'} saved locally
-                  </p>
-                )}
+                <p className="text-xs text-zinc-500">
+                  Delivered directly to {profile.email}
+                  {submissions.length > 0 && (
+                    <span className="font-mono tabular-nums">
+                      {' '}· {submissions.length} sent
+                    </span>
+                  )}
+                </p>
               </div>
             </form>
           </div>

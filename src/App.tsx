@@ -11,6 +11,7 @@ import { ExperienceSection } from './components/ExperienceSection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
+import { PdfResumeModal } from './components/PdfResumeModal';
 import { ProjectModal } from './components/ProjectModal';
 import { ProjectsSection } from './components/ProjectsSection';
 import { ResumeModal } from './components/ResumeModal';
@@ -49,6 +50,11 @@ export default function App() {
   const [portfolio, setPortfolio] = useState<PortfolioData>(loadStoredPortfolio);
   const [submissions, setSubmissions] = useState<ContactSubmission[]>(loadStoredSubmissions);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [activePdfResume, setActivePdfResume] = useState<{
+    pdfUrl: string;
+    title: string;
+    downloadFilename: string;
+  } | null>(null);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [customizeOpen, setCustomizeOpen] = useState(false);
 
@@ -112,6 +118,20 @@ export default function App() {
           profile={portfolio.profile}
           metrics={portfolio.metrics}
           onExploreWork={() => scrollToSection('work')}
+          onOpenPdfResume={() =>
+            setActivePdfResume({
+              pdfUrl: '/assets/aistudio/MohitBirla_Resume_HR_61f9d108.pdf',
+              title: `${portfolio.profile.name} — Resume (PDF)`,
+              downloadFilename: `${portfolio.profile.name.replace(/\s+/g, '_')}_Resume.pdf`,
+            })
+          }
+          onOpenAtsPdfResume={() =>
+            setActivePdfResume({
+              pdfUrl: '/assets/aistudio/MohitBirla_Resume_AT_55514fd6.pdf',
+              title: `${portfolio.profile.name} — ATS Compatible Resume (PDF)`,
+              downloadFilename: `${portfolio.profile.name.replace(/\s+/g, '_')}_ATS_Resume.pdf`,
+            })
+          }
           onOpenResume={() => setResumeOpen(true)}
         />
 
@@ -149,6 +169,15 @@ export default function App() {
         projects={portfolio.projects}
         onClose={() => setSelectedProject(null)}
         onSelectProject={setSelectedProject}
+      />
+
+      <PdfResumeModal
+        open={Boolean(activePdfResume)}
+        name={portfolio.profile.name}
+        pdfUrl={activePdfResume?.pdfUrl ?? ''}
+        title={activePdfResume?.title}
+        downloadFilename={activePdfResume?.downloadFilename}
+        onClose={() => setActivePdfResume(null)}
       />
 
       <ResumeModal
